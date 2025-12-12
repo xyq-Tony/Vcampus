@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.effect.DropShadow?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="StoreScene.Controller.OrderController"
+      spacing="20.0"
+      style="-fx-padding: 25; -fx-background-color: linear-gradient(to bottom, #f6f9fc 0%, #eef1f5 100%);"
+      stylesheets="@/Store/order.css">
+
+    <!-- 标题区域 -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Rectangle arcWidth="5" arcHeight="5" width="5" height="30" fill="#3498db" />
+        <Label text="我的订单" styleClass="title-label"/>
+        <Pane HBox.hgrow="ALWAYS" />
+        <Label text="深色模式" styleClass="theme-label"/>
+        <ToggleButton fx:id="themeToggle" styleClass="theme-toggle"/>
+    </HBox>
+
+    <!-- 订单表格区域 -->
+    <VBox spacing="15" styleClass="card elevated-card">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="📋" styleClass="emoji-icon"/>
+            <Label text="订单列表" styleClass="subtitle-label"/>
+            <Pane HBox.hgrow="ALWAYS" />
+            <TextField promptText="搜索订单..." styleClass="search-field"/>
+            <Button text="筛选" styleClass="filter-button"/>
+        </HBox>
+        <TableView fx:id="ordersTable" prefHeight="220.0" styleClass="modern-table">
+            <columns>
+                <TableColumn fx:id="orderNumberColumn" text="订单号" prefWidth="150.0"/>
+                <TableColumn fx:id="dateColumn" text="日期" prefWidth="150.0"/>
+                <TableColumn fx:id="amountColumn" text="金额" prefWidth="100.0"/>
+                <TableColumn fx:id="statusColumn" text="状态" prefWidth="120.0"/>
+            </columns>
+        </TableView>
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="pagination-container">
+            <Button text="‹ 上一页" styleClass="pagination-button"/>
+            <Label text="第 1 页，共 5 页" styleClass="pagination-label"/>
+            <Button text="下一页 ›" styleClass="pagination-button"/>
+        </HBox>
+    </VBox>
+
+    <!-- 订单详情区域 -->
+    <VBox spacing="15" styleClass="card elevated-card">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="📦" styleClass="emoji-icon"/>
+            <Label text="订单详情" styleClass="subtitle-label"/>
+            <Pane HBox.hgrow="ALWAYS" />
+        </HBox>
+        <TableView fx:id="orderItemsTable" prefHeight="200.0" styleClass="modern-table">
+            <columns>
+                <TableColumn fx:id="itemNameColumn" text="商品名称" prefWidth="250.0"/>
+                <TableColumn fx:id="itemPriceColumn" text="单价" prefWidth="100.0"/>
+                <TableColumn fx:id="itemQuantityColumn" text="数量" prefWidth="80.0"/>
+                <TableColumn fx:id="itemTotalColumn" text="小计" prefWidth="100.0"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- 底部操作区域 -->
+    <HBox spacing="25" alignment="CENTER_RIGHT" styleClass="action-bar elevated-card">
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label fx:id="orderTotalLabel" text="¥0.00" styleClass="total-label"/>
+        </VBox>
+
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+            <Button fx:id="cancelOrderButton" text="取消订单" styleClass="cancel-button"/>
+            <Button fx:id="payOrderButton" text="立即支付" styleClass="pay-button"/>
+        </HBox>
+    </HBox>
+
+</VBox>

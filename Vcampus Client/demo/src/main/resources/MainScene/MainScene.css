@@ -1,0 +1,61 @@
+/* 主窗口背景 */
+.root {
+    -fx-background-color: #e6f0ff; /* 淡蓝色背景 */
+}
+
+/* 顶部栏 */
+#topBar {
+    -fx-background-color: #3366cc; /* 深蓝色 */
+    -fx-padding: 10px;
+    -fx-spacing: 10px;
+}
+
+#topBar Button {
+    -fx-background-color: #ffffff; /* 白色按钮 */
+    -fx-text-fill: #3366cc;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+#topBar Button:hover {
+    -fx-background-color: #cce0ff;
+}
+
+/* 左侧功能列表 */
+VBox {
+    -fx-background-color: #f0f4ff; /* 浅蓝色背景 */
+    -fx-padding: 10px;
+    -fx-spacing: 10px;
+}
+
+VBox HBox {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4,0,0,2);
+}
+
+VBox HBox:hover {
+    -fx-background-color: #cce0ff;
+}
+
+VBox HBox Label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+}
+
+/* 右侧内容区域 */
+#contentArea {
+    -fx-background-color: #ffffff;
+    -fx-padding: 16px;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+}
+
+#contentArea Label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #333333;
+}

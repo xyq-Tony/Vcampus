@@ -1,0 +1,63 @@
+/* 整体背景色 */
+.root {
+    -fx-background-color: #f0f8ff; /* 浅蓝色背景 */
+    -fx-font-family: "Microsoft YaHei", "Arial";
+    -fx-font-size: 14px;
+}
+
+/* 顶部标题栏 */
+.hbox {
+    -fx-background-color: #e6f2ff;
+    -fx-padding: 12px;
+    -fx-spacing: 10px;
+}
+
+.label-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #004080; /* 深蓝色标题 */
+}
+
+/* GridPane 内标签 */
+.grid-pane .label {
+    -fx-text-fill: #333333;
+    -fx-font-weight: bold;
+}
+
+/* 输入框统一样式 */
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b3d9ff;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 5;
+}
+
+.text-field:focused {
+    -fx-border-color: #3399ff;
+    -fx-effect: dropshadow(three-pass-box, rgba(51,153,255,0.4), 5, 0, 0, 0);
+}
+
+/* 按钮样式 */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #4da6ff, #0066cc);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #66b3ff, #0059b3);
+}
+
+.button:pressed {
+    -fx-background-color: #004080;
+}
+
+/* 头像框 */
+.image-view {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 0);
+    -fx-background-radius: 10;
+}

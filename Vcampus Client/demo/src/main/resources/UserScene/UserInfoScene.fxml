@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="UserScene.UserInfoController"
+            prefWidth="600.0" prefHeight="400.0"
+            stylesheets="@UserInfoScene.css">
+
+    <children>
+        <VBox spacing="20" AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+              style="-fx-padding: 20; -fx-background-color: #f0f8ff;">
+
+            <!-- 头像 -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="头像:" style="-fx-font-weight: bold;" />
+                <ImageView fx:id="avatarImageView" fitWidth="80" fitHeight="80" preserveRatio="true"/>
+            </HBox>
+
+            <!-- 用户信息区域：左右两列 -->
+            <GridPane hgap="10" vgap="25">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100" prefWidth="140" halignment="RIGHT"/>
+                    <ColumnConstraints minWidth="120" prefWidth="180" halignment="LEFT"/>
+                    <ColumnConstraints minWidth="100" prefWidth="140" halignment="RIGHT"/>
+                    <ColumnConstraints minWidth="120" prefWidth="180" halignment="LEFT"/>
+                </columnConstraints>
+
+                <!-- 第一列 -->
+                <Label text="用户名:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="usernameLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="密码:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="passwordLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="角色:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="roleLabel" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="状态:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="statusLabel" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <!-- 第二列 -->
+                <Label text="邮箱:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <Label fx:id="emailLabel" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="手机号:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <Label fx:id="phoneLabel" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="姓名:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <Label fx:id="realNameLabel" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="性别:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <Label fx:id="genderLabel" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+            </GridPane>
+
+        </VBox>
+    </children>
+</AnchorPane>

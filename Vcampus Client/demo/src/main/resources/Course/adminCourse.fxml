@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="CourseScene.Controller.AdminCourseController"
+            prefHeight="700.0" prefWidth="1000.0"
+            style="-fx-background-color: #f5f5f5;">
+
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <Label text="管理员课程管理系统" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"
+                   BorderPane.alignment="CENTER"/>
+            <Label fx:id="welcomeLabel" text="欢迎, 管理员" style="-fx-font-size: 14px; -fx-text-fill: #ecf0f1;"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="15" style="-fx-background-color: #34495e; -fx-padding: 15;" prefWidth="200">
+            <Label text="功能菜单" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="教室管理" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-pref-width: 150;"
+                    onAction="#handleShowLocationManagement"/>
+            <Button text="排课操作" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-pref-width: 150;"
+                    onAction="#handleShowScheduling"/>
+            <Button text="全校课程" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-pref-width: 150;"
+                    onAction="#handleShowAllCourses"/>
+            <Button text="刷新数据" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-pref-width: 150;"
+                    onAction="#handleRefreshData"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+            <!-- 搜索面板 -->
+            <HBox fx:id="searchPanel" spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+                <Label text="搜索:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="searchField" prefWidth="200" promptText="输入关键词"/>
+                <ComboBox fx:id="searchType" prefWidth="120"/>
+                <Button text="搜索" onAction="#handleSearch" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                <Button text="清空" onAction="#handleClearSearch" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                <!-- 添加查询所有教室按钮 -->
+                <Button text="查询所有教室" onAction="#handleShowAllLocations" style="-fx-background-color: #9b59b6; -fx-text-fill: white;"/>
+            </HBox>
+
+            <!-- 选项卡面板 -->
+            <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE" prefHeight="500">
+                <tabs>
+                    <!-- 教室管理选项卡 -->
+                    <Tab text="教室管理">
+                        <VBox spacing="15" style="-fx-padding: 10;">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="教室管理" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                                <Button text="添加教室" onAction="#handleAddLocation" style="-fx-background-color: #2ecc71; -fx-text-fill: white;"/>
+                                <!-- 添加刷新教室按钮 -->
+                                <Button text="刷新教室" onAction="#handleRefreshLocations" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                            </HBox>
+
+                            <TableView fx:id="locationTable" prefHeight="350">
+                                <columns>
+                                    <TableColumn text="ID" prefWidth="60">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="id" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="教学楼" prefWidth="120">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="building" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="教室号" prefWidth="100">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="roomNumber" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="操作" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <!-- 排课操作选项卡 -->
+                    <Tab text="排课操作">
+                        <VBox spacing="15" style="-fx-padding: 10;" alignment="CENTER">
+                            <Label text="自动排课系统" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                            <TextArea fx:id="schedulingLog" editable="false" prefWidth="800" prefHeight="300"
+                                      style="-fx-font-family: monospace; -fx-font-size: 12px;"/>
+                            <Button text="开始自动排课" onAction="#handleScheduleCourses"
+                                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px; -fx-pref-width: 150;"/>
+                        </VBox>
+                    </Tab>
+
+                    <!-- 全校课程选项卡 -->
+                    <Tab text="全校课程">
+                        <VBox spacing="15" style="-fx-padding: 10;">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="全校课程列表" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                                <Button text="导出数据" onAction="#handleExportCourses" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                            </HBox>
+
+                            <!-- 课程搜索面板 -->
+                            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+                                <Label text="课程搜索:" style="-fx-font-weight: bold;"/>
+                                <TextField fx:id="courseSearchField" prefWidth="200" promptText="输入课程关键词"/>
+                                <ComboBox fx:id="courseSearchType" prefWidth="120"/>
+                                <Button text="搜索课程" onAction="#handleCourseSearch" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                                <Button text="清空" onAction="#handleClearCourseSearch" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                            </HBox>
+
+                            <!-- 在全校课程选项卡的TableView中添加时间列 -->
+                            <TableView fx:id="allCourseTable" prefHeight="350">
+                                <columns>
+                                    <TableColumn text="课程代码" prefWidth="80">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="courseCode" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="课程名称" prefWidth="150">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="courseName" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="教师" prefWidth="100">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="teacherName" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="学分" prefWidth="60">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="credit" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="容量" prefWidth="80">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="maxCapacity" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="状态" prefWidth="80">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="status" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="教室位置" prefWidth="120">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="locationInfo" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <!-- 新增时间列 -->
+                                    <TableColumn text="上课时间" prefWidth="120">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="timeInfo" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="操作" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+                </tabs>
+            </TabPane>
+
+            <!-- 状态信息 -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="statusLabel" text="就绪" style="-fx-text-fill: #7f8c8d;"/>
+                <ProgressIndicator fx:id="loadingIndicator" visible="false" progress="0" prefWidth="20" prefHeight="20"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

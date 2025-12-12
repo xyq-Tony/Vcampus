@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="LoginMainScene.Controller.RegisterSceneController"
+            stylesheets="@../CSS/RegisterScene.css">
+
+    <center>
+        <VBox alignment="CENTER" spacing="15">
+            <GridPane hgap="10" vgap="10" alignment="CENTER">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="用户注册" style="-fx-font-size: 20px; -fx-font-weight: bold;"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+
+                <Label text="用户名：" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="username" promptText="请输入用户名" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="密码：" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="password" promptText="请输入密码" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="角色（1-老师, 2-学生）：" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="role" promptText="1 或 2" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="邮箱：" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="email" promptText="请输入邮箱" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="电话：" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="phone" promptText="请输入手机号" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="真实姓名：" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextField fx:id="realName" promptText="真实姓名" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <Label text="性别：" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <HBox spacing="15" alignment="CENTER_LEFT" GridPane.rowIndex="7" GridPane.columnIndex="1">
+                    <!-- 不在 FXML 中声明 toggleGroup，留给控制器在 initialize() 绑定 -->
+                    <RadioButton fx:id="male" text="男" selected="true"/>
+                    <RadioButton fx:id="female" text="女"/>
+                </HBox>
+
+                <Label text="头像：" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                <HBox spacing="15" alignment="CENTER_LEFT" GridPane.rowIndex="8" GridPane.columnIndex="1">
+                    <Button text="选择头像" onAction="#handleAvatarUpload"
+                            style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                    <ImageView fx:id="avatar" fitWidth="100" fitHeight="100" preserveRatio="true"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT"
+                      GridPane.rowIndex="9" GridPane.columnIndex="0" GridPane.columnSpan="2">
+                    <Button fx:id="submit" text="注册" onAction="#handleSubmit"
+                            style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+                </HBox>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="StuStatusScene.Controller.SetStudentStatusController"
+            prefWidth="700.0" prefHeight="520.0"
+            stylesheets="@../CSS/SetStudentStatusScene.css">
+
+
+    <!-- 用 AnchorPane 包一层 StackPane（方便全窗口居中） -->
+    <children>
+        <StackPane AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                   AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+            <children>
+                <!-- 主表单：GridPane，整体居中 -->
+                <GridPane fx:id="formGrid" hgap="12" vgap="12" alignment="CENTER">
+                    <!-- 左列为 Label（右对齐），右列为输入框（左对齐） -->
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120" prefWidth="160" halignment="RIGHT"/>
+                        <ColumnConstraints minWidth="260" prefWidth="320" halignment="LEFT"/>
+                    </columnConstraints>
+
+                    <!-- 每一行的纵向居中 -->
+                    <rowConstraints>
+                        <RowConstraints vgrow="NEVER" valignment="CENTER" prefHeight="38"/>
+                        <RowConstraints vgrow="NEVER" valignment="CENTER" prefHeight="38"/>
+                        <RowConstraints vgrow="NEVER" valignment="CENTER" prefHeight="38"/>
+                        <RowConstraints vgrow="NEVER" valignment="CENTER" prefHeight="38"/>
+                        <RowConstraints vgrow="NEVER" valignment="CENTER" prefHeight="38"/>
+                        <RowConstraints vgrow="NEVER" valignment="CENTER" prefHeight="38"/>
+                        <RowConstraints vgrow="NEVER" valignment="CENTER" prefHeight="38"/>
+                        <RowConstraints vgrow="NEVER" valignment="CENTER" prefHeight="38"/>
+                        <RowConstraints vgrow="NEVER" valignment="CENTER" prefHeight="56"/>
+                    </rowConstraints>
+
+                    <!-- 学号 -->
+                    <Label text="学号：" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                           alignment="CENTER_RIGHT"/>
+                    <TextField fx:id="stuIdField" promptText="请输入学号"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="320"/>
+
+                    <!-- 年龄 -->
+                    <Label text="年龄：" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                           alignment="CENTER_RIGHT"/>
+                    <TextField fx:id="ageField" promptText="请输入年龄（数字）"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="120"/>
+
+                    <!-- 学年 -->
+                    <Label text="学年：" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                           alignment="CENTER_RIGHT"/>
+                    <TextField fx:id="schoolYearField" promptText="例如：2025学年"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="200"/>
+
+                    <!-- 学期 -->
+                    <Label text="学期：" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                           alignment="CENTER_RIGHT"/>
+                    <TextField fx:id="semesterField" promptText="例如：2025-秋季学期"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="200"/>
+
+                    <!-- 班级ID -->
+                    <Label text="班级ID：" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                           alignment="CENTER_RIGHT"/>
+                    <TextField fx:id="classIdField" promptText="请输入班级ID"
+                               GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="200"/>
+
+                    <!-- 学院 -->
+                    <Label text="学院名称：" GridPane.rowIndex="5" GridPane.columnIndex="0"
+                           alignment="CENTER_RIGHT"/>
+                    <TextField fx:id="collegeField" promptText="请输入学院名称"
+                               GridPane.rowIndex="5" GridPane.columnIndex="1" prefWidth="320"/>
+
+                    <!-- 紧急联系电话 -->
+                    <Label text="紧急联系电话：" GridPane.rowIndex="6" GridPane.columnIndex="0"
+                           alignment="CENTER_RIGHT"/>
+                    <TextField fx:id="emergencyNumberField" promptText="请输入手机号"
+                               GridPane.rowIndex="6" GridPane.columnIndex="1" prefWidth="200"/>
+
+                    <!-- 家庭人数 -->
+                    <Label text="家庭人数：" GridPane.rowIndex="7" GridPane.columnIndex="0"
+                           alignment="CENTER_RIGHT"/>
+                    <TextField fx:id="familyNumberField" promptText="请输入家庭人数（数字）"
+                               GridPane.rowIndex="7" GridPane.columnIndex="1" prefWidth="120"/>
+
+                    <!-- 按钮（跨两列，水平+垂直都居中） -->
+                    <HBox spacing="18" alignment="CENTER" GridPane.rowIndex="8" GridPane.columnIndex="0" GridPane.columnSpan="2">
+                        <children>
+                            <Button text="提交" fx:id="submitBtn" onAction="#handleSubmit" prefWidth="100"/>
+                            <Button text="重置" fx:id="resetBtn" onAction="#handleReset" prefWidth="100"/>
+                        </children>
+                    </HBox>
+
+                    <!-- 可选的内边距，让表单不要贴着太边缘 -->
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+                </GridPane>
+            </children>
+        </StackPane>
+    </children>
+</AnchorPane>

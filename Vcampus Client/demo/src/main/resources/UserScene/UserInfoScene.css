@@ -1,0 +1,43 @@
+/* 设置整体背景色和字体 */
+.root {
+    -fx-background-color: #e6f0fa; /* 淡蓝色背景 */
+    -fx-font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+}
+
+/* VBox 内部间距 */
+.vbox {
+    -fx-padding: 20;
+}
+
+/* GridPane 的每行上下间距和左右间距 */
+.grid-pane {
+    -fx-hgap: 10;
+    -fx-vgap: 25;
+}
+
+/* 标签样式 */
+.label {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #2c3e50; /* 深蓝灰色 */
+}
+
+/* 内容值的样式 */
+.label-value {
+    -fx-font-weight: normal;
+    -fx-font-size: 14px;
+    -fx-text-fill: #34495e; /* 稍浅的深灰蓝色 */
+}
+
+/* 头像ImageView样式 */
+#avatarImageView {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 5, 0.5, 0, 0);
+    -fx-background-radius: 5px;
+}
+
+/* 鼠标悬停头像时显示边框 */
+#avatarImageView:hover {
+    -fx-border-color: #3498db;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+}

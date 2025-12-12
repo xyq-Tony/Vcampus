@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="BankScene.Controller.BankAccountController"
+            stylesheets="@bank-style.css"
+            prefWidth="1000" prefHeight="600">
+
+    <!-- 顶部导航栏 -->
+    <top>
+        <HBox spacing="10" styleClass="navbar">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="银行账户管理" styleClass="navbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="navbarUserLabel" styleClass="navbar-user" text="当前用户: "/>
+            <Button text="退出" styleClass="btn-logout" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <!-- 中央内容区 -->
+    <center>
+        <HBox spacing="20">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- 左侧用户信息和账户操作 -->
+            <VBox spacing="20" prefWidth="300">
+
+                <!-- 用户信息卡片 -->
+                <HBox spacing="10" styleClass="card">
+
+                    <ImageView fx:id="userAvatar" fitWidth="80" fitHeight="80"/>
+
+                    <VBox spacing="5">
+                        <Label text="账户名: " style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Label fx:id="usernameLabel" style="-fx-font-size: 15px;"/>
+                        <Label text="访问时间：" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <Label fx:id="lastAccessLabel"  style="-fx-font-size: 14px;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- 账户操作卡片 -->
+                <VBox spacing="10" styleClass="card">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label text="账户信息" styleClass="card-title"/>
+                    <Label text="余额:" style="-fx-font-size: 16px;"/>
+                    <Label fx:id="balanceLabel" text="0.00" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    <Label text="最大充值:" style="-fx-font-size: 14px;"/>
+                    <Label fx:id="maxRechargeLabel" text="1000.00" style="-fx-font-size: 14px;"/>
+                    <Label text="最大存款:" style="-fx-font-size: 14px;"/>
+                    <Label fx:id="maxDepositLabel" text="5000.00" style="-fx-font-size: 14px;"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="rechargeField" promptText="充值金额"/>
+                        <Button text="充值" styleClass="btn-action" onAction="#handleRecharge" minHeight="30" minWidth="60"/>
+                    </HBox>
+
+                    <!-- 新增功能按钮 -->
+                    <Button text="修改账户名" styleClass="btn-action" onAction="#handleRename" minHeight="30" minWidth="120"/>
+                    <Button text="删除账户" styleClass="btn-danger" onAction="#handleDelete" minHeight="30" minWidth="120"/>
+                </VBox>
+
+
+            </VBox>
+
+            <!-- 右侧交易流水表格和查找 -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+
+                <!-- 查找功能 -->
+                <!-- 查找功能 -->
+                <HBox spacing="11" styleClass="card">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label text="开始:" minWidth="40"/>
+                    <DatePicker fx:id="startDatePicker" prefWidth="120"/>
+                    <Label text="结束:" minWidth="40"/>
+                    <DatePicker fx:id="endDatePicker" prefWidth="120"/>
+                    <Label text="交易类型:" minWidth="70"/>
+                    <ComboBox fx:id="typeComboBox" prefWidth="80">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="全部"/>
+                                <String fx:value="收入"/>
+                                <String fx:value="支出"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                    <Button text="查询" styleClass="btn-action" onAction="#handleSearch" minHeight="30" minWidth="80"/>
+                    <Button text="导出交易记录" styleClass="btn-action" onAction="#handleExport" minHeight="30" minWidth="120"/>
+                </HBox>
+
+
+                <!-- 交易流水表格 -->
+                <TableView fx:id="transactionsTable" styleClass="card" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="timeColumn" text="时间" prefWidth="200"/>
+                        <TableColumn fx:id="typeColumn" text="类型" prefWidth="100"/>
+                        <TableColumn fx:id="amountColumn" text="金额" prefWidth="100"/>
+                    </columns>
+                </TableView>
+
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

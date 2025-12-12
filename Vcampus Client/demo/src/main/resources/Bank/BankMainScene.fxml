@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="BankScene.Controller.BankMainController"
+            prefWidth="900" prefHeight="600"
+            stylesheets="@bank-style.css">
+
+    <!-- 顶部导航栏 -->
+    <top>
+        <HBox spacing="20" alignment="CENTER_LEFT" styleClass="navbar">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <Label text="🏦 CampusBank 校园银行" styleClass="navbar-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="loginTimeTopLabel"  styleClass="navbar-user"/>
+        </HBox>
+    </top>
+
+    <!-- 主体 -->
+    <center>
+        <HBox spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- 左侧：用户信息 -->
+            <VBox spacing="15" prefWidth="200" styleClass="card" alignment="TOP_CENTER">
+                <Label text="用户信息" styleClass="card-title"/>
+
+                <!-- 用户头像 -->
+                <ImageView fx:id="userAvatar" fitWidth="170" fitHeight="170"/>
+
+                <!-- 用户详细信息 -->
+                <Label fx:id="usernameLabel"  style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Label fx:id="userIdLabel"  style="-fx-font-size: 18px;"/>
+                <Label text="登录时间:" style="-fx-font-size: 18px;"/>
+                <Label fx:id="loginTimeCardLabel"  style="-fx-font-size: 16px;"/>
+            </VBox>
+
+            <!-- 中间：账户卡片（整体可滚动） -->
+            <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER"
+                        HBox.hgrow="ALWAYS" styleClass="account-scroll">
+                <VBox spacing="20" alignment="TOP_CENTER" prefWidth="600" styleClass="scroll-content">
+
+                    <Label text="我的账户" styleClass="card-title"/>
+
+                    <!-- 新增账户按钮 -->
+                    <Button fx:id="addAccountButton"
+                            text="➕ 新增账户"
+                            styleClass="primary-button"
+                            onAction="#onAddAccountClicked"/>
+
+                    <!-- 动态加载账户卡片 -->
+                    <FlowPane fx:id="accountCardContainer" hgap="15" vgap="15" prefWrapLength="550"
+                              styleClass="card-container"/>
+
+                    <!-- 提示文字 -->
+                    <Label text="💡 点击卡片查看账户详情"
+                           style="-fx-text-fill: #666666; -fx-font-size: 18px;"/>
+                </VBox>
+            </ScrollPane>
+
+
+            <!-- 右侧：最新消息 -->
+            <VBox spacing="15" prefWidth="250" styleClass="card">
+                <Label text="最新收支" styleClass="card-title"/>
+                <ListView fx:id="latestTransactionsList" prefHeight="400"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

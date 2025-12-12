@@ -1,0 +1,70 @@
+/* 整体背景 */
+.root {
+    -fx-background-color: linear-gradient(to bottom, #f9f9f9, #e6f0ff);
+    -fx-font-family: "Microsoft YaHei", "Arial";
+}
+
+/* 标题 */
+.label {
+    -fx-text-fill: #333333;
+}
+
+.label[style*="bold"] {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* 输入框统一样式 */
+.text-field, .password-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b0c4de;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px;
+    -fx-prompt-text-fill: #a0a0a0;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #2196F3;
+    -fx-effect: dropshadow(three-pass-box, rgba(33,150,243,0.3), 6, 0, 0, 0);
+}
+
+/* 单选按钮 */
+.radio-button {
+    -fx-text-fill: #34495e;
+}
+
+.radio-button:selected {
+    -fx-mark-color: #2196F3; /* 勾选颜色 */
+}
+
+/* 普通按钮 */
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 6 16;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 3, 0, 0, 2);
+}
+
+/* 上传头像按钮 */
+.button[text="选择头像"] {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+}
+
+.button[text="选择头像"]:hover {
+    -fx-background-color: #45a049;
+}
+
+/* 注册按钮 */
+#submit {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+#submit:hover {
+    -fx-background-color: #1976D2;
+}

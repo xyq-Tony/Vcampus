@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainScene.MainSceneController" stylesheets="@Mainscene.css">
+
+    <!-- 顶部区域 -->
+    <top>
+        <HBox fx:id="topBar" alignment="CENTER_RIGHT" spacing="10">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+            <Button fx:id="RegisterButton" onAction="#handleRegister" text="注册" />
+            <Separator orientation="VERTICAL" />
+            <Button fx:id="LoginButton" onAction="#handleLogin" text="登录" />
+        </HBox>
+    </top>
+
+    <!-- 中心区域：左侧功能列表 + 右侧内容区域 -->
+    <center>
+        <!-- 调整分隔线位置，让左侧更窄 (0.2 表示20%宽度) -->
+        <SplitPane dividerPositions="0.2" prefHeight="400.0" prefWidth="600.0">
+
+            <!-- 左侧功能列表 - 设置最小和最大宽度限制 -->
+            <ScrollPane fitToWidth="true" maxWidth="200" minWidth="150" prefWidth="180">
+                <VBox alignment="TOP_CENTER" spacing="10">
+                    <padding>
+                        <Insets bottom="10" left="10" right="10" top="20" />
+                    </padding>
+
+                    <!-- 学籍 -->
+                    <HBox alignment="CENTER_LEFT" onMouseClicked="#openStudentPage" spacing="10" style="-fx-padding: 10; -fx-background-radius: 5; -fx-background-color: #f5f5f5; -fx-cursor: hand;">
+                        <ImageView fitHeight="30" fitWidth="30" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/student.png" />
+                            </image>
+                        </ImageView>
+                        <Label style="-fx-font-size: 14px;" text="学籍管理" />
+                    </HBox>
+
+                    <!-- 选课 -->
+                    <HBox alignment="CENTER_LEFT" onMouseClicked="#openCoursePage" spacing="10" style="-fx-padding: 10; -fx-background-radius: 5; -fx-background-color: #f5f5f5; -fx-cursor: hand;">
+                        <ImageView fitHeight="30" fitWidth="30" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/course.png" />
+                            </image>
+                        </ImageView>
+                        <Label style="-fx-font-size: 14px;" text="选课系统" />
+                    </HBox>
+
+                    <!-- 商店 -->
+                    <HBox alignment="CENTER_LEFT" onMouseClicked="#openShopPage" spacing="10" style="-fx-padding: 10; -fx-background-radius: 5; -fx-background-color: #f5f5f5; -fx-cursor: hand;">
+                        <ImageView fitHeight="30" fitWidth="30" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/shop.png" />
+                            </image>
+                        </ImageView>
+                        <Label style="-fx-font-size: 14px;" text="校园商店" />
+                    </HBox>
+
+                    <!-- 银行 -->
+                    <HBox alignment="CENTER_LEFT" onMouseClicked="#openBankPage" spacing="10" style="-fx-padding: 10; -fx-background-radius: 5; -fx-background-color: #f5f5f5; -fx-cursor: hand;">
+                        <ImageView fitHeight="30" fitWidth="30" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/bank.png" />
+                            </image>
+                        </ImageView>
+                        <Label style="-fx-font-size: 14px;" text="校园银行" />
+                    </HBox>
+
+                    <!-- 图书馆 -->
+                    <HBox alignment="CENTER_LEFT" onMouseClicked="#openLibraryPage" spacing="10" style="-fx-padding: 10; -fx-background-radius: 5; -fx-background-color: #f5f5f5; -fx-cursor: hand;">
+                        <ImageView fitHeight="30" fitWidth="30" preserveRatio="true">
+                            <image>
+                                <Image url="@icons/library.png" />
+                            </image>
+                        </ImageView>
+                        <Label style="-fx-font-size: 14px;" text="图书馆" />
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+
+            <!-- 右侧内容区域 - 添加fx:id以便在控制器中引用 -->
+            <BorderPane fx:id="contentArea">
+                <center>
+                    <Label style="-fx-font-size: 16px; -fx-text-fill: #666;" text="请从左侧选择功能" />
+                </center>
+            </BorderPane>
+        </SplitPane>
+    </center>
+
+</BorderPane>

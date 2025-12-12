@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="StuStatusScene.Controller.StudentStatusController"
+            prefWidth="800.0" prefHeight="600.0"
+            stylesheets="@../CSS/StudentStatusScene.css">
+
+    <!-- 顶部标题 -->
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-padding: 12;">
+            <Label text="学生信息展示" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- 中心区域：用 AnchorPane 锚定 GridPane，使其填充可用空间 -->
+    <center>
+        <AnchorPane>
+            <children>
+                <GridPane AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                          AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                          hgap="12" vgap="12" alignment="TOP_LEFT">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+
+                    <!-- 使用 percentWidth 保证自适应（12% / 38% / 12% / 38% = 100%）-->
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="12.0" halignment="RIGHT"/>
+                        <ColumnConstraints percentWidth="38.0" halignment="LEFT" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="12.0" halignment="RIGHT"/>
+                        <ColumnConstraints percentWidth="38.0" halignment="LEFT" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- 第一行：头像独占一整行的左侧区域（放在第 0/1 列），不跨太多列，避免撑满 -->
+                    <Label text="头像：" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ImageView fx:id="avatarImageView"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"
+                               fitWidth="100" fitHeight="100" preserveRatio="true" />
+
+                    <!-- 从第二行开始：每行两组（标签+值，标签在偶数列，值在下一个列） -->
+                    <Label text="姓名：" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="realNameLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="用户名：" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <Label fx:id="usernameLabel" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                    <Label text="学号：" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label fx:id="stuIdLabel" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="性别：" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                    <Label fx:id="genderLabel" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                    <Label text="年龄：" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label fx:id="ageLabel" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="学年：" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                    <Label fx:id="schoolYearLabel" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                    <Label text="学期：" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <Label fx:id="semesterLabel" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="班级ID：" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                    <Label fx:id="classIdLabel" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+                    <Label text="学院：" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <Label fx:id="collegeLabel" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="邮箱：" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+                    <Label fx:id="emailLabel" GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+
+                    <Label text="手机号：" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <Label fx:id="phoneLabel" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                    <Label text="紧急联系电话：" GridPane.rowIndex="6" GridPane.columnIndex="2"/>
+                    <Label fx:id="emergencyNumberLabel" GridPane.rowIndex="6" GridPane.columnIndex="3"/>
+
+                    <Label text="家庭人数：" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                    <Label fx:id="familyNumberLabel" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                </GridPane>
+            </children>
+        </AnchorPane>
+    </center>
+</BorderPane>

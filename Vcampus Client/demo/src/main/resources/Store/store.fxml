@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="StoreScene.Controller.StoreController"
+            prefHeight="600.0" prefWidth="800.0"
+            stylesheets="@/Store/store.css">
+
+    <center>
+        <TabPane fx:id="storeTabPane" tabClosingPolicy="UNAVAILABLE">
+            <Tab fx:id="productsTab" text="商品浏览">
+                <BorderPane>
+                    <top>
+                        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="hbox">
+                            <Label text="商品分类:" />
+                            <ComboBox fx:id="categoryComboBox" prefWidth="150" />
+                        </HBox>
+                    </top>
+                    <center>
+                        <ScrollPane>
+                            <GridPane fx:id="productsGrid" hgap="10" vgap="10"
+                                      style="-fx-padding: 10;">
+                                <!-- 商品卡片将通过代码动态添加 -->
+                            </GridPane>
+                        </ScrollPane>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <Tab fx:id="cartTab" text="购物车">
+                <BorderPane fx:id="cartContainer">
+                    <center>
+                        <Label text="正在加载购物车..." styleClass="label-loading"/>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <Tab fx:id="ordersTab" text="我的订单">
+                <BorderPane fx:id="ordersContainer">
+                    <center>
+                        <Label text="正在加载订单..." styleClass="label-loading"/>
+                    </center>
+                </BorderPane>
+            </Tab>
+        </TabPane>
+    </center>
+
+</BorderPane>

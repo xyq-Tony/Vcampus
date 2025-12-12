@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<?import java.net.URL?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="StoreScene.Controller.CartController"
+      spacing="15.0"
+      styleClass="main-container">
+
+    <!-- 标题区域 -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="header-box">
+        <ImageView fitWidth="28" fitHeight="28" preserveRatio="true">
+            <Image url="@/StorePicture/cart.jpg" />
+        </ImageView>
+        <Label text="购物车" styleClass="title-label"/>
+        <Label fx:id="itemCountLabel" text="(0件商品)" styleClass="item-count-label"/>
+    </HBox>
+
+    <VBox styleClass="table-container" VBox.vgrow="ALWAYS">
+        <ScrollPane VBox.vgrow="ALWAYS" fitToHeight="true" fitToWidth="true">
+            <TableView fx:id="cartTable" styleClass="cart-table">
+                <columns>
+                    <TableColumn fx:id="productColumn" text="商品名称" prefWidth="380" />
+                    <TableColumn fx:id="priceColumn" text="单价" prefWidth="120" />
+                    <TableColumn fx:id="quantityColumn" text="数量" prefWidth="150" />
+                    <TableColumn fx:id="totalColumn" text="小计" prefWidth="120" />
+                </columns>
+            </TableView>
+        </ScrollPane>
+
+        <VBox fx:id="emptyCartPane" visible="false" alignment="CENTER" styleClass="empty-cart-pane">
+            <ImageView fitWidth="80" fitHeight="80">
+                <Image url="@/StorePicture/empty_cart.jpg" />
+            </ImageView>
+            <Label text="购物车空空如也" styleClass="empty-cart-label"/>
+            <Button fx:id="browseButton" text="去逛逛" styleClass="browse-button"/>
+        </VBox>
+    </VBox>
+
+    <!-- 底部操作区域 -->
+    <VBox styleClass="footer-container">
+        <HBox alignment="CENTER_RIGHT" spacing="15">
+            <Label text="合计:" styleClass="total-label"/>
+            <Label fx:id="totalAmountLabel" text="¥0.00" styleClass="total-amount-label"/>
+        </HBox>
+
+        <Separator styleClass="footer-separator"/>
+
+        <HBox spacing="15.0" alignment="CENTER_RIGHT" styleClass="button-container">
+            <Button fx:id="continueShoppingButton" text="继续购物" styleClass="secondary-button"/>
+            <Button fx:id="clearCartButton" text="清空购物车" styleClass="danger-button"/>
+            <Button fx:id="checkoutButton" text="结算" styleClass="primary-button"/>
+        </HBox>
+    </VBox>
+
+    <!-- CSS引用 -->
+    <stylesheets>
+        <URL value="@/Store/cart.css"/>
+    </stylesheets>
+</VBox>

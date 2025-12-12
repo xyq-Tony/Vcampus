@@ -1,0 +1,71 @@
+/* 整体背景色 */
+.root {
+    -fx-background-color: #e6f2ff; /* 浅蓝色背景 */
+    -fx-font-family: "Microsoft YaHei", "Arial";
+}
+
+/* 搜索框样式 */
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #99ccff;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6;
+}
+.text-field:focused {
+    -fx-border-color: #3399ff;
+    -fx-effect: dropshadow(two-pass-box, rgba(0,153,255,0.3), 5, 0, 0, 0);
+}
+
+/* 按钮样式 */
+.button {
+    -fx-background-color: linear-gradient(#66b3ff, #3399ff);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 6 16 6 16;
+}
+.button:hover {
+    -fx-background-color: linear-gradient(#3399ff, #2673d9);
+}
+.button:pressed {
+    -fx-background-color: #1a5fb4;
+}
+
+/* 表格样式 */
+.table-view {
+    -fx-background-color: #f9fcff;
+    -fx-border-color: #99ccff;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #cce6ff;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-border-color: #99ccff;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-color: transparent;
+}
+.table-view .table-row-cell:filled:selected {
+    -fx-background-color: #99ccff;
+    -fx-text-fill: white;
+}
+
+/* 分页控件样式 */
+.pagination {
+    -fx-background-color: transparent;
+}
+.pagination .pagination-control {
+    -fx-background-color: #e6f2ff;
+}
+.pagination .button {
+    -fx-background-color: #cce6ff;
+    -fx-text-fill: #003366;
+    -fx-background-radius: 4;
+}
+.pagination .button:hover {
+    -fx-background-color: #99ccff;
+    -fx-text-fill: white;
+}

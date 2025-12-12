@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="StuStatusScene.Controller.ShowAllStuStatusController"
+            prefHeight="500.0" prefWidth="800.0"
+            stylesheets="@../CSS/ShowAllStuStatusScene.css">
+
+    <VBox spacing="10" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
+          AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+
+        <!-- 搜索栏 -->
+        <HBox spacing="10">
+            <TextField fx:id="searchField" promptText="请输入学号查询..." />
+            <Button fx:id="searchButton" text="查找" />
+        </HBox>
+
+        <!-- 学生信息表格 -->
+        <TableView fx:id="studentTable" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="colName" text="姓名" prefWidth="150"/>
+                <TableColumn fx:id="colId" text="学号" prefWidth="150"/>
+                <TableColumn fx:id="colCollege" text="学院" prefWidth="200"/>
+                <TableColumn fx:id="colPhone" text="手机号" prefWidth="200"/>
+            </columns>
+        </TableView>
+
+        <!-- 分页控件 -->
+        <Pagination fx:id="pagination" />
+    </VBox>
+</AnchorPane>

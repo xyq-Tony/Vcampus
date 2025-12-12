@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            prefWidth="800.0" prefHeight="600.0"
+            fx:controller="StuStatusScene.Controller.UpdateStuStatusController"
+            stylesheets="@../CSS/UpdateStuStatusScene.css">
+
+    <!-- 顶部标题 -->
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-padding: 12;">
+            <Label text="学生信息更新" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- 中心区域 -->
+    <center>
+        <AnchorPane>
+            <children>
+                <GridPane AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                          AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                          hgap="12" vgap="12" alignment="TOP_LEFT">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="12.0" halignment="RIGHT"/>
+                        <ColumnConstraints percentWidth="38.0" halignment="LEFT" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="12.0" halignment="RIGHT"/>
+                        <ColumnConstraints percentWidth="38.0" halignment="LEFT" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- 第一行：姓名（不可修改） -->
+                    <Label text="姓名：" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="realNameLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <!-- 第一行右侧：性别（不可修改） -->
+                    <Label text="性别：" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <Label fx:id="genderLabel" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                    <!-- 第二行：学号 -->
+                    <Label text="学号：" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="stuIdField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <!-- 年龄 -->
+                    <Label text="年龄：" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <TextField fx:id="ageField" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                    <!-- 第三行：学年 -->
+                    <Label text="学年：" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="schoolYearField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <!-- 学期 -->
+                    <Label text="学期：" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                    <TextField fx:id="semesterField" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                    <!-- 班级ID -->
+                    <Label text="班级：" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="classIdField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <!-- 学院 -->
+                    <Label text="学院：" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                    <TextField fx:id="collegeField" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                    <!-- 第四行：紧急联系电话 -->
+                    <Label text="紧急联系电话：" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="emergencyNumberField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <!-- 家庭人数 -->
+                    <Label text="家庭人数：" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                    <TextField fx:id="familyNumberField" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+                    <!-- 更新按钮 -->
+                    <Button text="更新" fx:id="updateButton"
+                            GridPane.rowIndex="5" GridPane.columnIndex="3"
+                            style="-fx-font-size: 14px; -fx-padding: 6 12;"/>
+                </GridPane>
+            </children>
+        </AnchorPane>
+    </center>
+</BorderPane>

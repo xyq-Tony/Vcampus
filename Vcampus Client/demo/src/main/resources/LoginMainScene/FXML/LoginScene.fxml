@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" prefHeight="387.0" prefWidth="481.0" stylesheets="@../CSS/LoginScene.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="LoginMainScene.Controller.LoginSceneController">
+   <children>
+      <HBox alignment="CENTER" prefHeight="50.0" prefWidth="400.0">
+         <children>
+            <Label alignment="CENTER" text="用户名 :" />
+            <TextField fx:id="username" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="75.0" prefWidth="490.0">
+         <children>
+            <Label text="密码 ：" />
+            <PasswordField fx:id="password" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="73.0" prefWidth="536.0" spacing="50.0">
+         <children>
+            <Button fx:id="login" mnemonicParsing="false" onAction="#onLoginButtonClick" text="登录" />
+            <Button fx:id="register" mnemonicParsing="false" onAction="#onRegisterButtonClick" text="注册" />
+         </children>
+      </HBox>
+
+      <!-- 右下角的找回/修改密码按钮 -->
+      <HBox alignment="CENTER_RIGHT" prefWidth="480.0" spacing="20.0">
+         <padding>
+            <Insets bottom="10" left="10" right="10" top="10" />
+         </padding>
+         <children>
+            <Button fx:id="ChangePassword" onAction="#onChangePasswordButtonClick" styleClass="link-button" text="修改密码" />
+            <Button fx:id="FindPassword" onAction="#onFindPasswordButtonClick" styleClass="link-button" text="找回密码" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
